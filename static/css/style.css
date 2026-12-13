@@ -1,27 +1,27 @@
+/* Theme: pink and white, with a brown accent (change --accent to restyle buttons and links) */
 :root {
-    --bg: #fff8f1;
-    /* same background as before */
-    --ink: #14193a;
-    --soft: #555a75;
-    --accent: #ff9a6c;
-    /* change this one color to restyle buttons and links */
-    --accent-dark: #e8764a;
+    --bg: #fff7f9;
+    --ink: #2f2326;
+    --soft: #6b585e;
+    --accent: #8a5a3c;
+    /* brown: buttons and links */
+    --accent-dark: #6b4228;
     /* hover fill only */
-    --accent-text: #b4411a;
-    /* orange text and links, passes contrast (5:1+) */
-    --line: #eadfd6;
+    --accent-text: #7a4a2d;
+    /* brown text and links, passes contrast */
+    --line: #f2d6e0;
     /* theme helpers (the dark Christmas theme overrides these) */
-    --dots: #d9cfc8;
-    --on-accent: #14193a;
-    --panel: rgba(255, 248, 241, .92);
-    --row-bg: rgba(255, 255, 255, .6);
+    --dots: #e2a6bb;
+    --on-accent: #fff;
+    --panel: rgba(255, 247, 249, .92);
+    --row-bg: rgba(255, 255, 255, .7);
     --field: #fff;
-    --cta-bg: #fffbeb;
-    --p1: #dff3ea;
-    --p2: #fbe6cf;
-    --p3: #fbe0ea;
-    --p4: #e0ebfa;
-    --p5: #e9e4fa;
+    --cta-bg: #fde8ef;
+    --p1: #fde4ec;
+    --p2: #f9d3e0;
+    --p3: #fff0f4;
+    --p4: #f6dce7;
+    --p5: #fbe9ef;
 }
 
 * {
@@ -720,7 +720,7 @@ a.card:hover h3 {
 .contact textarea:focus {
     outline: 0;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px #ff9a6c33;
+    box-shadow: 0 0 0 3px #8a5a3c33;
 }
 
 .contact textarea {
@@ -833,23 +833,23 @@ html[data-theme="dark"] .theme-btn .to-light {
 html[data-theme="dark"] {
     color-scheme: dark;
     --bg: #0c231e;
-    --ink: #fdf1dc;
-    --soft: #c9d7cb;
-    --accent: #f2c14e;
-    --accent-dark: #ffd873;
-    --accent-text: #ffd27a;
+    --ink: #fff4f7;
+    --soft: #d9e3dc;
+    --accent: #f4a3bf;
+    --accent-dark: #ffc4d6;
+    --accent-text: #ffc4d6;
     --line: #2c4d43;
     --dots: #1b3a32;
-    --on-accent: #1a2a12;
+    --on-accent: #3a1626;
     --panel: rgba(12, 35, 30, .92);
     --row-bg: rgba(255, 255, 255, .06);
     --field: #12302a;
     --cta-bg: rgba(255, 255, 255, .06);
     --p1: #1f4a3c;
-    --p2: #5b2a2c;
-    --p3: #5a2e45;
-    --p4: #1f3d5a;
-    --p5: #3d3560;
+    --p2: #5b2a3c;
+    --p3: #4f2a44;
+    --p4: #24493c;
+    --p5: #5a2e49;
 }
 
 html[data-theme="dark"] body {
@@ -1002,7 +1002,7 @@ html[data-theme="dark"] .xmas-lights {
     }
 
     .cat-btn {
-        width: calc(220px * var(--grow));
+        width: calc(262px * var(--grow));
     }
 }
 
@@ -1325,20 +1325,21 @@ html {
     }
 }
 
-/* ---------- Music player (bottom right) ---------- */
+/* ---------- Music player (bottom right): white pill, pink outline, pink CD ---------- */
 .music {
     position: fixed;
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    right: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
     z-index: 60;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 6px;
+    padding: 5px 8px 5px 5px;
     border-radius: 99px;
-    background: var(--accent);
-    color: var(--on-accent);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+    background: #fff;
+    border: 2px solid #f08fb0;
+    color: #2f2326;
+    box-shadow: 0 8px 22px rgba(190, 80, 120, .25);
 }
 
 .cd {
@@ -1347,8 +1348,9 @@ html {
     flex: none;
     border-radius: 50%;
     background:
-        radial-gradient(circle, var(--accent) 0 3px, #fff 4px 8px, transparent 9px),
-        conic-gradient(#333a56, #8fd3c1, #333a56, #f4a9c0, #333a56);
+        radial-gradient(circle, #fff 0 3.5px, #f08fb0 4.5px 8px, transparent 9px),
+        conic-gradient(#f9c9d7, #ee9bb5, #fde4ec, #e8779b, #f9c9d7, #ee9bb5, #fde4ec, #e8779b, #f9c9d7);
+    box-shadow: 0 0 0 1.5px #f08fb0;
     animation: spin 3s linear infinite;
     animation-play-state: paused;
 }
@@ -1365,24 +1367,29 @@ html {
 
 .song {
     display: grid;
-    font: 500 13px/1.35 Quicksand, sans-serif;
+    font: 500 15px/1.25 Quicksand, sans-serif;
     white-space: nowrap;
 }
 
 .song small {
-    font-size: 11px;
+    font-size: 12px;
+    color: #8a6a74;
 }
 
 .play-btn {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     flex: none;
     border: 0;
     border-radius: 50%;
-    background: var(--on-accent);
-    color: var(--accent);
+    background: #f08fb0;
+    color: #fff;
     font-size: 14px;
     cursor: pointer;
+}
+
+.play-btn:hover {
+    background: #e8779b;
 }
 
 /* room so the player does not cover the footer */
@@ -1396,24 +1403,28 @@ html {
     }
 }
 
-/* ---------- Desk scene: the hero inside a pink laptop ---------- */
+/* ---------- Desk scene: the hero inside a big pink laptop ---------- */
 .desk {
+    /* breaks out of the 1160px column so the laptop can be bigger */
+    --span: min(1340px, 100vw - 24px);
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr) 140px;
-    gap: 14px;
+    grid-template-columns: 150px minmax(0, 1fr) 170px;
+    gap: 0;
     align-items: end;
-    margin-block: 10px 30px;
+    width: var(--span);
+    margin: 10px calc((100% - var(--span)) / 2) 36px;
 }
 
 .laptop {
+    position: relative;
     min-width: 0;
 }
 
 .lid {
     position: relative;
-    margin-inline: 4%;
-    padding: 24px 14px 14px;
-    border-radius: 22px 22px 0 0;
+    margin-inline: 1%;
+    padding: 30px 18px 18px;
+    border-radius: 26px 26px 0 0;
     background: linear-gradient(160deg, #fbd0dd, #ee9bb5);
 }
 
@@ -1421,27 +1432,32 @@ html {
     /* camera */
     content: "";
     position: absolute;
-    top: 9px;
+    top: 11px;
     left: 50%;
-    width: 7px;
-    height: 7px;
-    margin-left: -3px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
     border-radius: 50%;
     background: #7a3f52;
 }
 
 .screen {
+    /* a little taller than 16:10 (3:2) so the screen feels bigger without getting wider */
+    aspect-ratio: 3 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--bg) radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 30px 30px;
 }
 
 .base {
     position: relative;
-    height: 20px;
-    border-radius: 3px 3px 18px 18px;
+    height: 24px;
+    border-radius: 3px 3px 22px 22px;
     background: linear-gradient(#f9c4d4, #dd819f);
-    box-shadow: 0 14px 22px rgba(160, 70, 100, .25);
+    box-shadow: 0 16px 26px rgba(160, 70, 100, .25);
 }
 
 .base::before {
@@ -1450,40 +1466,154 @@ html {
     position: absolute;
     top: 0;
     left: 50%;
-    width: 90px;
-    height: 7px;
-    margin-left: -45px;
-    border-radius: 0 0 10px 10px;
+    width: 110px;
+    height: 8px;
+    margin-left: -55px;
+    border-radius: 0 0 12px 12px;
     background: #d97797;
 }
 
-.prop {
+.scene {
+    position: relative;
+    z-index: 2;
+}
+
+/* props overlap the laptop edge a little, like they sit on the same desk */
+.stuff {
+    margin-right: -62px;
+}
+
+.padwrap {
+    margin-left: -62px;
+}
+
+.scene svg {
+    display: block;
     width: 100%;
     height: auto;
+    overflow: visible;
+}
+
+/* hover / focus labels: what each item is for */
+.hit {
+    position: absolute;
+    cursor: help;
+    outline: none;
+}
+
+.hit.top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    z-index: 3;
+}
+
+.base .hit {
+    inset: 0;
+    border-radius: inherit;
+}
+
+.hit:hover,
+.hit:focus {
+    z-index: 30;
+}
+
+.tip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    width: max-content;
+    max-width: 200px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(60, 30, 50, .25);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.tip b {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13.5px;
+}
+
+.hit.l .tip {
+    left: 0;
+    transform: translate(0, 6px);
+}
+
+.hit.r .tip {
+    left: auto;
+    right: 0;
+    transform: translate(0, 6px);
+}
+
+.hit:hover .tip,
+.hit:focus .tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.hit.l:hover .tip,
+.hit.l:focus .tip,
+.hit.r:hover .tip,
+.hit.r:focus .tip {
+    transform: translate(0, 0);
+}
+
+.base .tip,
+.hit.top .tip {
+    bottom: auto;
+    top: calc(100% + 8px);
+}
+
+.hit.top .tip {
+    top: 34px;
 }
 
 .screen .hero {
     grid-template-columns: 1.1fr 1fr;
-    gap: 24px;
-    padding: 34px 32px;
+    gap: 32px;
+    padding: 24px 52px;
 }
 
 .screen .hero h1 {
-    font-size: clamp(26px, 3vw, 40px);
+    font-size: clamp(26px, 3.5vw, 52px);
+}
+
+.screen .hero p {
+    max-width: 540px;
+    font-size: 1.12rem;
 }
 
 .screen .buddy {
-    min-height: 360px;
-    gap: 14px;
+    min-height: 0;
+    gap: 12px;
 }
 
 .screen .cat-btn {
-    width: calc(200px * var(--grow));
+    width: calc(236px * var(--grow));
+}
+
+@media (max-width: 1150px) {
+    .screen {
+        aspect-ratio: auto;
+    }
 }
 
 @media (max-width: 900px) {
     .desk {
+        --span: 100%;
         grid-template-columns: 1fr 1fr;
+        margin-inline: 0;
     }
 
     .laptop {
@@ -1491,18 +1621,20 @@ html {
         grid-row: 1;
     }
 
-    .prop {
-        width: 90px;
+    .stuff {
+        width: 170px;
+        margin-right: 0;
     }
 
-    .pad {
-        width: 120px;
+    .padwrap {
+        width: 190px;
+        margin-left: 0;
         justify-self: end;
     }
 
     .screen .hero {
         grid-template-columns: 1fr;
-        padding: 24px 18px;
+        padding: 26px 18px;
     }
 
     .screen .buddy {
@@ -1513,7 +1645,13 @@ html {
 @media (max-width: 600px) {
     .lid {
         margin-inline: 0;
-        padding: 18px 7px 7px;
+        padding: 20px 8px 8px;
         border-radius: 16px 16px 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tip {
+        transition: none;
     }
 }
