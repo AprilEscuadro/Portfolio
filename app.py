@@ -18,6 +18,8 @@ PROJECTS = [
         "img": "cottage.jpg",
         "color": "#ffd3e4",
         "url": "https://github.com/AprilEscuadro/Alisto",
+        # paste the Vercel link here; the Live demo button shows when filled
+        "demo": "https://alisto-five.vercel.app/",
         "draft": True,
         "problem": [
             "In an emergency, an older person may not be able to pick up a phone, "
@@ -45,6 +47,7 @@ PROJECTS = [
         "img": "green-door.jpeg",
         "color": "#ffe08a",
         "url": "https://github.com/AprilEscuadro/SitinMonitoringSystem",
+        "demo": "",  # paste the Vercel link here; the Live demo button shows when filled
         "draft": True,
         "problem": [
             "Computer lab sit-ins and reservations need to be tracked for both "

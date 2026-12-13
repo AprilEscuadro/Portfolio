@@ -273,3 +273,41 @@ if (themeBtn) {
         setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     });
 }
+
+// Music player: play/pause, spinning CD, and resume on the next page
+{
+    const box = document.querySelector('.music');
+    if (box) {
+        const audio = box.querySelector('audio');
+        const playBtn = box.querySelector('.play-btn');
+        const load = key => { try { return sessionStorage.getItem(key); } catch (e) { return null; } };
+        const save = (key, value) => { try { sessionStorage.setItem(key, value); } catch (e) { } };
+
+        const show = playing => {
+            box.classList.toggle('playing', playing);
+            playBtn.textContent = playing ? '\u275A\u275A' : '\u25B6\uFE0E';
+            playBtn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+        };
+
+        audio.addEventListener('play', () => show(true));
+        audio.addEventListener('pause', () => show(false));
+        audio.addEventListener('error', () => {
+            box.querySelector('small').textContent = 'MP3 file not found';
+        });
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                save('music', 'on');
+                audio.play().catch(() => show(false));
+            } else {
+                save('music', 'off');
+                audio.pause();
+            }
+        });
+
+        window.addEventListener('pagehide', () => save('musicTime', audio.currentTime));
+        audio.currentTime = Number(load('musicTime')) || 0;
+        // the browser may block this; then the visitor just presses play
+        if (load('music') === 'on') audio.play().catch(() => show(false));
+    }
+}

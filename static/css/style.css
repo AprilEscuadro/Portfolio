@@ -1324,3 +1324,74 @@ html {
         transition: none;
     }
 }
+
+/* ---------- Music player (bottom right) ---------- */
+.music {
+    position: fixed;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+
+.cd {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--accent) 0 3px, #fff 4px 8px, transparent 9px),
+        conic-gradient(#333a56, #8fd3c1, #333a56, #f4a9c0, #333a56);
+    animation: spin 3s linear infinite;
+    animation-play-state: paused;
+}
+
+.music.playing .cd {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.song {
+    display: grid;
+    font: 500 13px/1.35 Quicksand, sans-serif;
+    white-space: nowrap;
+}
+
+.song small {
+    font-size: 11px;
+}
+
+.play-btn {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--on-accent);
+    color: var(--accent);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* room so the player does not cover the footer */
+.foot {
+    padding-bottom: 92px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cd {
+        animation: none;
+    }
+}

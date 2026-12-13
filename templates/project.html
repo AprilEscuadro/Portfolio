@@ -19,6 +19,13 @@
     <div>{% for t in paras %}<p>{{ t }}</p>{% endfor %}</div>
   </div>
   {% endfor %}
-  <p><a class="btn" href="{{ p.url }}" target="_blank" rel="noopener">View on GitHub</a></p>
+  <p class="actions">
+    {% if p.demo %}
+    <a class="btn" href="{{ p.demo }}" target="_blank" rel="noopener">Live demo</a>
+    {% else %}
+    <span class="btn" aria-disabled="true" style="opacity: .55; cursor: default; pointer-events: none">Live demo (coming soon)</span>
+    {% endif %}
+    <a class="btn ghost" href="{{ p.url }}" target="_blank" rel="noopener">View on GitHub</a>
+  </p>
 </section>
 {% endblock %}
