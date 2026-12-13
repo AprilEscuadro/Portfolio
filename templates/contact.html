@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact | April Escuadro{% endblock %}
+{% block content %}
+<section class="contact">
+  <img class="contact-img" src="{{ url_for('static', filename='images/fox.jpg') }}" alt="Storybook illustration">
+  <div>
+    <h1>Get in touch</h1>
+    <p>Thank you for visiting my portfolio. I&rsquo;d love to hear from you, whether it&rsquo;s an OJT opportunity, a project, or a question about my work.</p>
+
+    {% if sent %}
+    <p class="notice" role="status">Thanks! Your message was sent. I&rsquo;ll reply soon.</p>
+    {% endif %}
+
+    <form action="https://formsubmit.co/{{ email }}" method="POST">
+      <input type="hidden" name="_subject" value="New message from my portfolio">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="{{ url_for('contact', sent=1, _external=True) }}">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>First name <span>*</span><input type="text" name="first_name" required></label>
+        <label>Last name <span>*</span><input type="text" name="last_name" required></label>
+      </div>
+      <label>Email <span>*</span><input type="email" name="email" required></label>
+      <label>Message <span>*</span><textarea name="message" rows="5" required></textarea></label>
+      <button class="btn full" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

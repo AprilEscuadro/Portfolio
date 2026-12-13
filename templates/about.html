@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}About | April Escuadro{% endblock %}
+{% block content %}
+<section class="about">
+  <div class="copy">
+    <h1>April Dianne D. Escuadro</h1>
+    <p class="status"><span class="dot" aria-hidden="true"></span>Open for OJT in UI/UX or QA</p>
+    <p class="where">Cebu City, Philippines</p>
+    <p>I&rsquo;m a 4th-year BSIT student at the University of Cebu. I enjoy both frontend development and UI/UX design, and I love learning new technologies.</p>
+    <p>My process starts with wireframes and Figma prototypes. Then I test the design and fix whatever feels confusing, so the final interface is easy to use.</p>
+    <p>I also like testing features, not just the design. I enjoy unit testing, integration testing and other kinds of testing, to make sure everything works as it should.</p>
+    <p>For my capstone, ALISTO, I design the interface and build the website for an offline, voice-activated emergency response system for elderly residents in Cebu City.</p>
+    <dl class="skills">
+      {% for label, items in skills %}
+      <div><dt>{{ label }}</dt><dd>{{ items }}</dd></div>
+      {% endfor %}
+    </dl>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('contact') }}">Get in touch</a>
+      {% if cv %}<a class="btn ghost" href="{{ url_for('static', filename=cv) }}" download>Download CV</a>{% endif %}
+    </div>
+  </div>
+  <img class="about-img" src="{{ url_for('static', filename='images/profile.png') }}" alt="April holding a black cat">
+</section>
+
+<section class="honours">
+  <h2>Highlights<br>Education, projects &amp; exams</h2>
+  <ul class="rows">
+    {% for h in highlights %}
+    <li>
+      <h3>{{ h.title }}</h3>
+      <span class="where-col">{{ h.where }}</span>
+      <span class="when">{{ h.when }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

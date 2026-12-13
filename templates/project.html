@@ -1,29 +1,24 @@
 {% extends "base.html" %}
-{% block title %}{{ p.title }} | Pril Escuadro{% endblock %}
+{% block title %}{{ p.title }} | April Escuadro{% endblock %}
 {% block content %}
 <section class="case-head">
+  <a class="back" href="{{ url_for('portfolio') }}">Back to portfolio</a>
   <h1>{{ p.title }}</h1>
-  <p>{{ p.summary }}</p>
-  <p class="meta">{{ p.role }} &middot; {{ p.tools }}</p>
+  <p class="lead">{{ p.summary }}</p>
+  <p class="meta">{{ p.role }}. Tools: {{ p.tools }}.</p>
   {% if p.draft %}<p class="draft">Draft: please check this story before publishing.</p>{% endif %}
-  <img style="background:{{ p.color }}" src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="">
+  <div class="case-img" style="background: {{ p.color }}">
+    <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="">
+  </div>
 </section>
 
-<div class="case">
-  <aside>
-    <p>THE STORY</p>
-    <a href="#problem">01 Problem</a>
-    <a href="#insight">02 Insight</a>
-    <a href="#solution">03 Solution</a>
-  </aside>
-  <div>
-    {% for key, title, paras in [('problem','Problem',p.problem), ('insight','Insight',p.insight), ('solution','Solution',p.solution)] %}
-    <section id="{{ key }}">
-      <p class="meta">0{{ loop.index }} / {{ title|upper }}</p>
-      {% for t in paras %}<p class="story">{{ t }}</p>{% endfor %}
-    </section>
-    {% endfor %}
-    <a class="btn" href="{{ p.url }}" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+<section class="case">
+  {% for title, paras in [('Problem', p.problem), ('Insight', p.insight), ('Solution', p.solution)] %}
+  <div class="case-row">
+    <h2>{{ title }}</h2>
+    <div>{% for t in paras %}<p>{{ t }}</p>{% endfor %}</div>
   </div>
-</div>
+  {% endfor %}
+  <p><a class="btn" href="{{ p.url }}" target="_blank" rel="noopener">View on GitHub</a></p>
+</section>
 {% endblock %}

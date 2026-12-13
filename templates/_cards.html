@@ -1,13 +1,11 @@
-<div class="cards">
+<div class="grid">
   {% for p in projects %}
   <{{ 'a' if p.slug else 'div' }} class="card"{% if p.slug %} href="{{ url_for('project', slug=p.slug) }}"{% endif %}>
-    <p class="cat-label">{{ p.cat }}</p>
-    <h3>{{ p.short }}</h3>
-    <p class="sub">{{ p.sub }}</p>
-    <div class="shot">
-      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="{{ p.title }}">
+    <div class="thumb" style="background: {{ p.color or '#f1e3df' }}">
+      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="" loading="lazy">
     </div>
-    {% if p.slug %}<span class="arrow">&#8599;</span>{% endif %}
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.cat }}{% if not p.slug %} (story coming soon){% endif %}</p>
   </{{ 'a' if p.slug else 'div' }}>
   {% endfor %}
 </div>

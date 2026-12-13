@@ -1,15 +1,17 @@
-from flask import Flask, render_template, abort
+import os
+
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 
 # Edit your project text here. Set "draft" to False once you have checked it.
+# Projects without a "slug" show as a card only (no story page yet).
 PROJECTS = [
     {
         "slug": "alisto",
         "title": "ALISTO",
-        "cat": "UI/UX DESIGN",
-        "short": "ALISTO",
-        "sub": "Emergency Response",
+        "cat": "UI/UX Design",
+        "sub": "Offline voice-activated emergency response",
         "summary": "Offline voice-activated emergency response, designed around four user roles.",
         "role": "UI/UX Designer & Front-End Developer",
         "tools": "Figma, Flask, HTML/CSS",
@@ -35,9 +37,8 @@ PROJECTS = [
     {
         "slug": "ccs-sit-in",
         "title": "CCS Sit-in Monitoring",
-        "cat": "UI/UX + WEB",
-        "short": "SIT-IN",
-        "sub": "Lab Monitoring System",
+        "cat": "UI/UX + Web",
+        "sub": "Lab sit-in tracking and reservations",
         "summary": "Lab sit-in tracking and reservations for students and admins.",
         "role": "UI/UX Designer & Developer",
         "tools": "Flask, SQLite, Jinja2, JavaScript",
@@ -60,71 +61,125 @@ PROJECTS = [
         ],
     },
     {
-        # No "slug" = card only, no story page yet.
         "title": "Auth System with JWT & RBAC",
-        "cat": "WEB APP",
-        "short": "AUTH",
-        "sub": "JWT and Role Access",
-        "summary": "Refresh token rotation, role-based access, and email verification.",
+        "cat": "Web App",
+        "sub": "Refresh token rotation, role-based access, and email verification",
         "img": "meadow.jpg",
         "color": "#ffb27a",
     },
     {
         "title": "Library Management System",
-        "cat": "WEB APP",
-        "short": "LIBRARY",
-        "sub": "Books and Borrowing",
+        "cat": "Web App",
+        "sub": "Books and borrowing",
         "img": "castle.jpg",
     },
     {
         "title": "Clinic Consultations Logging",
-        "cat": "WEB APP",
-        "short": "CLINIC",
-        "sub": "Consultation Records",
+        "cat": "Web App",
+        "sub": "Consultation records",
         "img": "boat.jpg",
     },
     {
         "title": "UC ICT Congress Registration",
-        "cat": "WEB APP",
-        "short": "CONGRESS",
-        "sub": "Event Registration",
+        "cat": "Web App",
+        "sub": "Event registration",
         "img": "fox.jpg",
     },
     {
         "title": "Events Registration System",
-        "cat": "WEB APP",
-        "short": "EVENTS",
-        "sub": "Attendee Management",
+        "cat": "Web App",
+        "sub": "Attendee management",
         "img": "mailbox.jpg",
     },
 ]
 
-# Paste your profile URLs here. Empty ones are hidden.
+# Grouped skills for the About page: (label, items)
+SKILLS = [
+    ("Design", "Figma, UI/UX design"),
+    ("Frontend", "HTML/CSS/JS, React"),
+    ("Backend", "Python and Flask, PHP and MySQL, Node.js and Express, SQLite"),
+]
+
+# Put your CV at static/cv/April-Escuadro-CV.pdf. The button only shows when the file exists.
+CV_FILE = "cv/April-Escuadro-CV.pdf"
+
+# Edit this list for the "Highlights" section on the About page.
+# Check every line before publishing: title, where, and when.
+HIGHLIGHTS = [
+    {"title": "BS Information Technology",
+        "where": "University of Cebu, College of Computer Studies", "when": "4th year"},
+    {"title": "ALISTO capstone: UI/UX & front-end",
+        "where": "Barangay Sudlon II, Cebu City", "when": "Capstone"},
+    {"title": "CCS Sit-in Monitoring System",
+        "where": "Flask and SQLite", "when": "Project"},
+    {"title": "PhilNITS FE exam",
+        "where": "Fundamental IT Engineer, ITPEC", "when": "2026"},
+]
+
+EMAIL = "aprilescuadro2004@gmail.com"
+GITHUB = "https://github.com/AprilEscuadro"
+# Social profiles (shown in the footer). Empty ones are hidden.
+FACEBOOK = "https://www.facebook.com/adde.2004"
+INSTAGRAM = "https://www.instagram.com/_lostinapril_/"
 LINKEDIN = ""
-INSTAGRAM = ""
 
 
 @app.context_processor
-def social_links():
-    return {"linkedin": LINKEDIN, "instagram": INSTAGRAM}
+def site_globals():
+    return {
+        "email": EMAIL,
+        "github": GITHUB,
+        "facebook": FACEBOOK,
+        "instagram": INSTAGRAM,
+        "linkedin": LINKEDIN,
+    }
 
 
 @app.route("/")
 def home():
-    return render_template("index.html", projects=PROJECTS)
+    return render_template("index.html", projects=PROJECTS[:4])
 
 
-@app.route("/works")
-def works():
-    return render_template("works.html", projects=PROJECTS)
+@app.route("/about")
+def about():
+    has_cv = os.path.exists(os.path.join(app.static_folder, CV_FILE))
+    return render_template(
+        "about.html", skills=SKILLS, highlights=HIGHLIGHTS, cv=CV_FILE if has_cv else None
+    )
 
 
-@app.route("/work/<slug>")
+@app.route("/portfolio")
+def portfolio():
+    return render_template("portfolio.html", projects=PROJECTS)
+
+
+@app.route("/portfolio/<slug>")
 def project(slug):
     for p in PROJECTS:
         if p.get("slug") == slug:
             return render_template("project.html", p=p)
     abort(404)
+
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html", sent=request.args.get("sent") == "1")
+
+
+# Old links keep working
+@app.route("/works")
+def old_works():
+    return redirect(url_for("portfolio"), 301)
+
+
+@app.route("/work/<slug>")
+def old_project(slug):
+    return redirect(url_for("project", slug=slug), 301)
+
+
+@app.errorhandler(404)
+def not_found(_):
+    return render_template("404.html"), 404
 
 
 if __name__ == "__main__":
