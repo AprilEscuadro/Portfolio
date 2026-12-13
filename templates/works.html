@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Works | April Escuadro{% endblock %}
+{% block content %}
+<section class="works-page">
+  <div class="panel">
+    <div class="panel-head">
+      <h1>ALL WORKS</h1>
+      <a class="view-all" href="{{ url_for('home') }}#work">&larr; BACK</a>
+    </div>
+    {% include "_cards.html" %}
+  </div>
+</section>
+{% endblock %}

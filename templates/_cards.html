@@ -1,0 +1,13 @@
+<div class="cards">
+  {% for p in projects %}
+  <{{ 'a' if p.slug else 'div' }} class="card"{% if p.slug %} href="{{ url_for('project', slug=p.slug) }}"{% endif %}>
+    <p class="cat-label">{{ p.cat }}</p>
+    <h3>{{ p.short }}</h3>
+    <p class="sub">{{ p.sub }}</p>
+    <div class="shot">
+      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="{{ p.title }}">
+    </div>
+    {% if p.slug %}<span class="arrow">&#8599;</span>{% endif %}
+  </{{ 'a' if p.slug else 'div' }}>
+  {% endfor %}
+</div>

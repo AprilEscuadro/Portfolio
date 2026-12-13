@@ -7,6 +7,9 @@ PROJECTS = [
     {
         "slug": "alisto",
         "title": "ALISTO",
+        "cat": "UI/UX DESIGN",
+        "short": "ALISTO",
+        "sub": "Emergency Response",
         "summary": "Offline voice-activated emergency response, designed around four user roles.",
         "role": "UI/UX Designer & Front-End Developer",
         "tools": "Figma, Flask, HTML/CSS",
@@ -32,6 +35,9 @@ PROJECTS = [
     {
         "slug": "ccs-sit-in",
         "title": "CCS Sit-in Monitoring",
+        "cat": "UI/UX + WEB",
+        "short": "SIT-IN",
+        "sub": "Lab Monitoring System",
         "summary": "Lab sit-in tracking and reservations for students and admins.",
         "role": "UI/UX Designer & Developer",
         "tools": "Flask, SQLite, Jinja2, JavaScript",
@@ -56,9 +62,40 @@ PROJECTS = [
     {
         # No "slug" = card only, no story page yet.
         "title": "Auth System with JWT & RBAC",
+        "cat": "WEB APP",
+        "short": "AUTH",
+        "sub": "JWT and Role Access",
         "summary": "Refresh token rotation, role-based access, and email verification.",
         "img": "meadow.jpg",
         "color": "#ffb27a",
+    },
+    {
+        "title": "Library Management System",
+        "cat": "WEB APP",
+        "short": "LIBRARY",
+        "sub": "Books and Borrowing",
+        "img": "castle.jpg",
+    },
+    {
+        "title": "Clinic Consultations Logging",
+        "cat": "WEB APP",
+        "short": "CLINIC",
+        "sub": "Consultation Records",
+        "img": "boat.jpg",
+    },
+    {
+        "title": "UC ICT Congress Registration",
+        "cat": "WEB APP",
+        "short": "CONGRESS",
+        "sub": "Event Registration",
+        "img": "fox.jpg",
+    },
+    {
+        "title": "Events Registration System",
+        "cat": "WEB APP",
+        "short": "EVENTS",
+        "sub": "Attendee Management",
+        "img": "mailbox.jpg",
     },
 ]
 
@@ -75,6 +112,11 @@ def social_links():
 @app.route("/")
 def home():
     return render_template("index.html", projects=PROJECTS)
+
+
+@app.route("/works")
+def works():
+    return render_template("works.html", projects=PROJECTS)
 
 
 @app.route("/work/<slug>")

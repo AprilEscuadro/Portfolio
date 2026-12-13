@@ -22,3 +22,32 @@ if (shot) {
         shot.src = list[i];
     });
 }
+// Highlight the nav link of the section on screen (landing page only)
+const sections = ['home', 'work', 'about', 'contact'].map(id => document.getElementById(id));
+if (sections.every(Boolean)) {
+    const links = document.querySelectorAll('.nav nav a');
+    const setActive = () => {
+        let current = 'home';
+        sections.forEach(sec => {
+            if (sec.getBoundingClientRect().top <= window.innerHeight * 0.4) current = sec.id;
+        });
+        links.forEach(a => a.classList.toggle('on', a.dataset.section === current));
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    window.addEventListener('resize', setActive);
+    setActive();
+}
+
+// "View all projects" opens a glass modal (without JavaScript it goes to /works)
+const modal = document.querySelector('#all-works');
+if (modal) {
+    document.querySelector('#open-works').addEventListener('click', event => {
+        event.preventDefault();
+        modal.showModal();
+    });
+    modal.querySelector('.close').addEventListener('click', () => modal.close());
+    // clicking the blurred area outside the box closes it
+    modal.addEventListener('click', event => {
+        if (event.target === modal) modal.close();
+    });
+}

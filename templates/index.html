@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
+<section class="hero" id="home">
   <div>
     <p class="hello">Hi, I am April <mark>UI/UX Designer</mark></p>
     <h1>Making things simple.<br>Testing that they work.</h1>
@@ -25,19 +25,25 @@
   </div>
 </section>
 
-<section class="work" id="work">
-  {% for p in projects %}
-  <{{ 'a' if p.slug else 'div' }} class="card"{% if p.slug %} href="{{ url_for('project', slug=p.slug) }}"{% endif %}>
-    <div class="thumb" style="background:{{ p.color }}">
-      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="">
-      {% if p.slug %}<span>&#8599;</span>{% endif %}
+<section id="work" class="works-screen">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>SELECTED WORKS</h2>
+      <a class="view-all" id="open-works" href="{{ url_for('works') }}">VIEW ALL PROJECTS &rarr;</a>
     </div>
-    <p class="label"><span>PROJECT</span><span>{{ '%02d' % loop.index }}</span></p>
-    <h2>{{ p.title }}</h2>
-    <p>{{ p.summary }}</p>
-  </{{ 'a' if p.slug else 'div' }}>
-  {% endfor %}
+    {% with projects = projects[:4] %}
+      {% include "_cards.html" %}
+    {% endwith %}
+  </div>
 </section>
+
+<dialog class="glass" id="all-works" aria-labelledby="all-works-title">
+  <div class="panel-head">
+    <h2 id="all-works-title">ALL WORKS</h2>
+    <button type="button" class="view-all close" aria-label="Close">CLOSE &times;</button>
+  </div>
+  {% include "_cards.html" %}
+</dialog>
 
 <section class="about" id="about">
   <div>
