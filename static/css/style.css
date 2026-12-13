@@ -10,6 +10,18 @@
     --accent-text: #b4411a;
     /* orange text and links, passes contrast (5:1+) */
     --line: #eadfd6;
+    /* theme helpers (the dark Christmas theme overrides these) */
+    --dots: #d9cfc8;
+    --on-accent: #14193a;
+    --panel: rgba(255, 248, 241, .92);
+    --row-bg: rgba(255, 255, 255, .6);
+    --field: #fff;
+    --cta-bg: #fffbeb;
+    --p1: #dff3ea;
+    --p2: #fbe6cf;
+    --p3: #fbe0ea;
+    --p4: #e0ebfa;
+    --p5: #e9e4fa;
 }
 
 * {
@@ -23,7 +35,7 @@ html {
 
 body {
     /* same cream + dot pattern as before */
-    background: var(--bg) radial-gradient(#d9cfc8 1px, transparent 1px) 0 0 / 30px 30px;
+    background: var(--bg) radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 30px 30px;
     color: var(--ink);
     font: 400 16px/1.75 "DM Sans", sans-serif;
     min-height: 100vh;
@@ -149,7 +161,7 @@ p {
 .btn {
     display: inline-block;
     background: var(--accent);
-    color: var(--ink);
+    color: var(--on-accent);
     /* dark text on orange: about 8:1 */
     border: 0;
     border-radius: 6px;
@@ -172,7 +184,7 @@ p {
 
 .btn.ghost:hover {
     background: var(--ink);
-    color: #fff;
+    color: var(--bg);
 }
 
 .btn.full {
@@ -274,7 +286,7 @@ p {
 
 .pet {
     font: 500 14px/1 "DM Sans", sans-serif;
-    color: var(--ink);
+    color: var(--on-accent);
     background: var(--accent);
     border: 0;
     border-radius: 6px;
@@ -332,23 +344,23 @@ p {
 }
 
 .p1 {
-    background: #dff3ea;
+    background: var(--p1);
 }
 
 .p2 {
-    background: #fbe6cf;
+    background: var(--p2);
 }
 
 .p3 {
-    background: #fbe0ea;
+    background: var(--p3);
 }
 
 .p4 {
-    background: #e0ebfa;
+    background: var(--p4);
 }
 
 .p5 {
-    background: #e9e4fa;
+    background: var(--p5);
 }
 
 @keyframes slide {
@@ -455,7 +467,7 @@ a.card:hover h3 {
 
 .copy {
     /* soft panel so the dot pattern does not run through the paragraphs */
-    background: rgba(255, 248, 241, .92);
+    background: var(--panel);
     margin-inline: -24px;
     padding: 4px 24px 8px;
     border-radius: 12px;
@@ -545,7 +557,7 @@ a.card:hover h3 {
     grid-template-columns: 1fr 280px 90px;
     gap: 20px;
     align-items: center;
-    background: rgba(255, 255, 255, .6);
+    background: var(--row-bg);
     border-radius: 8px;
     padding: 22px 26px;
 }
@@ -696,7 +708,7 @@ a.card:hover h3 {
 .contact input,
 .contact textarea {
     width: 100%;
-    background: #fff;
+    background: var(--field);
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: 12px 14px;
@@ -751,6 +763,198 @@ html.js .reveal {
 html.js .reveal.in {
     opacity: 1;
     transform: none;
+}
+
+/* ---------- Theme toggle (top nav) ---------- */
+.theme-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background-color .2s;
+}
+
+.theme-btn:hover {
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+.theme-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.theme-btn .to-light {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-btn .to-dark {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-btn .to-light {
+    display: block;
+}
+
+/* ---------- "Let's make something together" band ---------- */
+.cta {
+    background: var(--cta-bg);
+    border-radius: 10px;
+    text-align: center;
+    padding: 110px 24px;
+    margin-block: 70px 56px;
+}
+
+.cta h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.cta p {
+    color: var(--ink);
+    font-size: 15px;
+    margin-bottom: 34px;
+}
+
+.cta-btn {
+    text-transform: uppercase;
+    padding: 16px 30px;
+    border-radius: 8px;
+}
+
+/* ---------- Dark theme: Christmas ---------- */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c231e;
+    --ink: #fdf1dc;
+    --soft: #c9d7cb;
+    --accent: #f2c14e;
+    --accent-dark: #ffd873;
+    --accent-text: #ffd27a;
+    --line: #2c4d43;
+    --dots: #1b3a32;
+    --on-accent: #1a2a12;
+    --panel: rgba(12, 35, 30, .92);
+    --row-bg: rgba(255, 255, 255, .06);
+    --field: #12302a;
+    --cta-bg: rgba(255, 255, 255, .06);
+    --p1: #1f4a3c;
+    --p2: #5b2a2c;
+    --p3: #5a2e45;
+    --p4: #1f3d5a;
+    --p5: #3d3560;
+}
+
+html[data-theme="dark"] body {
+    padding-top: 26px;
+}
+
+html[data-theme="dark"] .cta {
+    border: 1px dashed var(--accent);
+}
+
+body {
+    transition: background-color .3s, color .3s;
+}
+
+/* snow */
+#snow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 40;
+}
+
+html[data-theme="dark"] #snow {
+    display: block;
+}
+
+/* christmas lights hang from the top edge */
+.xmas-lights {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 6px;
+    margin: 0;
+    list-style: none;
+    pointer-events: none;
+    border-top: 2px solid #1a1410;
+}
+
+html[data-theme="dark"] .xmas-lights {
+    display: flex;
+}
+
+.xmas-lights li {
+    --glow: #ff4d4d;
+    position: relative;
+    width: 10px;
+    height: 16px;
+    margin-top: 6px;
+    border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+    background: var(--glow);
+    box-shadow: 0 0 12px 3px var(--glow);
+    animation: twinkle 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -.37s);
+}
+
+.xmas-lights li:nth-child(even) {
+    margin-top: 12px;
+}
+
+.xmas-lights li::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 6px;
+    height: 7px;
+    transform: translateX(-50%);
+    background: #2b2b2b;
+    border-radius: 1px;
+}
+
+.xmas-lights .c0 {
+    --glow: #ff4d4d;
+}
+
+.xmas-lights .c1 {
+    --glow: #ffd23f;
+}
+
+.xmas-lights .c2 {
+    --glow: #3ddc84;
+}
+
+.xmas-lights .c3 {
+    --glow: #4da6ff;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .35;
+    }
 }
 
 /* ---------- Responsive ---------- */
@@ -842,6 +1046,259 @@ html.js .reveal.in {
     }
 }
 
+/* ---------- Mobile friendly ---------- */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.nav-right {
+    margin-left: auto;
+    margin-right: 12px;
+}
+
+.nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cat-btn {
+    max-width: 100%;
+}
+
+.xmas-lights li {
+    flex-shrink: 0;
+}
+
+/* touch screens: bigger tap targets (44px is the usual minimum) */
+@media (pointer: coarse) {
+
+    .theme-btn,
+    .menu-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .social {
+        gap: 6px;
+    }
+
+    .social a {
+        width: 44px;
+        height: 44px;
+    }
+
+    .nav nav a {
+        padding-block: 12px;
+    }
+
+    .back {
+        display: inline-block;
+        padding-block: 12px 6px;
+    }
+
+    .btn,
+    .pet {
+        min-height: 44px;
+    }
+}
+
+/* no sticky "hover" zoom after a tap */
+@media (hover: none) {
+    a.card:hover .thumb img {
+        transform: none;
+    }
+
+    a.card:hover h3 {
+        color: inherit;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav nav {
+        gap: 26px;
+    }
+
+    .nav-right {
+        margin-right: 8px;
+    }
+}
+
+@media (max-width: 760px) {
+    .nav-tools {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .menu-btn {
+        display: grid;
+        place-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    .nav-right {
+        order: 3;
+        margin: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav nav {
+        width: 100%;
+        gap: 0;
+    }
+
+    .nav nav a {
+        display: block;
+        padding-block: 13px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav nav a.on {
+        border-bottom-color: var(--accent);
+    }
+}
+
+@media (max-width: 600px) {
+    .wrap {
+        width: min(1160px, 100% - 32px);
+    }
+
+    .hero {
+        padding-block: 12px 36px;
+        gap: 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 9vw, 38px);
+    }
+
+    .hero p {
+        margin-bottom: 24px;
+    }
+
+    .marquee {
+        padding-block: 16px;
+    }
+
+    .block {
+        padding-block: 40px 56px;
+    }
+
+    .block.tight {
+        padding-top: 16px;
+    }
+
+    .h2 {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+
+    .center {
+        margin-top: 30px;
+    }
+
+    /* two cards per row instead of one giant card */
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 14px;
+    }
+
+    .thumb {
+        aspect-ratio: 4 / 5;
+    }
+
+    .card h3 {
+        font-size: 15px;
+        margin-top: 10px;
+    }
+
+    .card p {
+        font-size: 12.5px;
+        line-height: 1.5;
+    }
+
+    .page-title {
+        padding-block: 32px 24px;
+    }
+
+    .about {
+        padding-block: 20px 50px;
+        gap: 26px;
+    }
+
+    .about-img,
+    .contact-img {
+        aspect-ratio: 16 / 10;
+    }
+
+    .skills div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .actions .btn {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .honours {
+        padding-bottom: 60px;
+    }
+
+    .honours h2 {
+        margin-bottom: 24px;
+    }
+
+    .rows li {
+        padding: 16px 18px;
+    }
+
+    .case-head {
+        padding-block: 8px 24px;
+    }
+
+    .case-img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .case {
+        padding-bottom: 60px;
+    }
+
+    .case-row {
+        padding-block: 22px;
+    }
+
+    .case-row p {
+        font-size: 16px;
+    }
+
+    .contact {
+        padding-block: 12px 56px;
+    }
+
+    .cta {
+        padding: 56px 20px;
+        margin-block: 40px 32px;
+    }
+
+    .cta-btn {
+        padding: 16px 24px;
+    }
+
+    .foot {
+        padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    /* fewer bulbs so the lights fit a phone */
+    .xmas-lights li:nth-child(4n) {
+        display: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html.js .reveal {
         opacity: 1;
@@ -849,6 +1306,7 @@ html.js .reveal.in {
         transition: none;
     }
 
+    .xmas-lights li,
     .track,
     .cat.happy,
     .cat.happy .eyes,
