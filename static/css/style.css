@@ -1395,3 +1395,125 @@ html {
         animation: none;
     }
 }
+
+/* ---------- Desk scene: the hero inside a pink laptop ---------- */
+.desk {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 140px;
+    gap: 14px;
+    align-items: end;
+    margin-block: 10px 30px;
+}
+
+.laptop {
+    min-width: 0;
+}
+
+.lid {
+    position: relative;
+    margin-inline: 4%;
+    padding: 24px 14px 14px;
+    border-radius: 22px 22px 0 0;
+    background: linear-gradient(160deg, #fbd0dd, #ee9bb5);
+}
+
+.lid::before {
+    /* camera */
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: #7a3f52;
+}
+
+.screen {
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bg) radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 30px 30px;
+}
+
+.base {
+    position: relative;
+    height: 20px;
+    border-radius: 3px 3px 18px 18px;
+    background: linear-gradient(#f9c4d4, #dd819f);
+    box-shadow: 0 14px 22px rgba(160, 70, 100, .25);
+}
+
+.base::before {
+    /* opening notch */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 90px;
+    height: 7px;
+    margin-left: -45px;
+    border-radius: 0 0 10px 10px;
+    background: #d97797;
+}
+
+.prop {
+    width: 100%;
+    height: auto;
+}
+
+.screen .hero {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    padding: 34px 32px;
+}
+
+.screen .hero h1 {
+    font-size: clamp(26px, 3vw, 40px);
+}
+
+.screen .buddy {
+    min-height: 360px;
+    gap: 14px;
+}
+
+.screen .cat-btn {
+    width: calc(200px * var(--grow));
+}
+
+@media (max-width: 900px) {
+    .desk {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .laptop {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .prop {
+        width: 90px;
+    }
+
+    .pad {
+        width: 120px;
+        justify-self: end;
+    }
+
+    .screen .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+    }
+
+    .screen .buddy {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .lid {
+        margin-inline: 0;
+        padding: 18px 7px 7px;
+        border-radius: 16px 16px 0 0;
+    }
+}
