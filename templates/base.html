@@ -77,15 +77,15 @@
       {% if linkedin %}<a href="{{ linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ icon('linkedin') }}</a>{% endif %}
     </div>
   </footer>
-  <div class="music">
-    <span class="cd" aria-hidden="true"></span>
-    <span class="song">
-      <strong>Winter Without You</strong>
-      <small>XG</small>
-    </span>
-    <button class="play-btn" type="button" aria-label="Play music">&#9654;&#xFE0E;</button>
-    <audio src="{{ url_for('static', filename='audio/cozy-winter.mp3') }}" preload="metadata" loop></audio>
-  </div>
+<div class="music">
+  <span class="cd" aria-hidden="true"></span>
+  <span class="song">
+    <strong>Winter Without You</strong>
+    <small>XG</small>
+  </span>
+  <button class="play-btn" type="button" aria-label="Play music">&#9654;&#xFE0E;</button>
+  <audio src="{{ url_for('static', filename="mp3/XG - 'WINTER WITHOUT YOU'.mp3") }}" preload="metadata" loop></audio>
+</div>
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
