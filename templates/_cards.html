@@ -1,11 +1,17 @@
-<div class="grid">
+<!-- Museum wall: each project is a framed picture with a small label under it -->
+<div class="grid wall">
   {% for p in projects %}
   <{{ 'a' if p.slug else 'div' }} class="card"{% if p.slug %} href="{{ url_for('project', slug=p.slug) }}"{% endif %}>
     <div class="thumb" style="background: {{ p.color or '#f1e3df' }}">
-      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="" loading="lazy">
+      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="{{ p.title }}" loading="lazy">
     </div>
-    <h3>{{ p.title }}</h3>
-    <p>{{ p.cat }}{% if not p.slug %} (story coming soon){% endif %}</p>
+    <div class="plaque">
+      <h3>{{ p.title }}</h3>
+      <p class="meta">{{ p.cat }}{% if p.year %} &middot; {{ p.year }}{% endif %}</p>
+      {% if p.tools %}<p class="medium">{{ p.tools }}</p>{% endif %}
+      <p class="story">{{ p.story or p.sub }}</p>
+      {% if not p.slug %}<p class="soon">Story coming soon</p>{% endif %}
+    </div>
   </{{ 'a' if p.slug else 'div' }}>
   {% endfor %}
 </div>

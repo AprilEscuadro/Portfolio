@@ -6,6 +6,8 @@ app = Flask(__name__)
 
 # Edit your project text here. Set "draft" to False once you have checked it.
 # Projects without a "slug" show as a card only (no story page yet).
+# Museum label (under each frame): "year" = date, "tools" = medium, "story" = a little history.
+# Leave "year" out and the date line is hidden. CHECK every year before publishing.
 PROJECTS = [
     {
         "slug": "alisto",
@@ -17,6 +19,8 @@ PROJECTS = [
         "tools": "Figma, Flask, HTML/CSS",
         "img": "cottage.jpg",
         "color": "#ffd3e4",
+        "year": "2026",  # CHECK
+        "story": "An offline, voice-activated emergency response device for older adults, designed around four user roles. My capstone, made for Barangay Sudlon II, Cebu City.",
         "url": "https://github.com/AprilEscuadro/Alisto",
         # paste the Vercel link here; the Live demo button shows when filled
         "demo": "https://alisto-five.vercel.app/",
@@ -46,6 +50,8 @@ PROJECTS = [
         "tools": "Flask, SQLite, Jinja2, JavaScript",
         "img": "green-door.jpeg",
         "color": "#ffe08a",
+        "year": "2026",  # CHECK
+        "story": "Lab sit-in tracking and reservations for students and admins, with a Software Availability per Lab view so students know before they book.",
         "url": "https://github.com/AprilEscuadro/SitinMonitoringSystem",
         "demo": "",  # paste the Vercel link here; the Live demo button shows when filled
         "draft": True,
@@ -67,6 +73,7 @@ PROJECTS = [
         "title": "Auth System with JWT & RBAC",
         "cat": "Web App",
         "sub": "Refresh token rotation, role-based access, and email verification",
+        "story": "A web app built around refresh token rotation, role-based access, and email verification.",
         "img": "meadow.jpg",
         "color": "#ffb27a",
     },
@@ -74,24 +81,28 @@ PROJECTS = [
         "title": "Library Management System",
         "cat": "Web App",
         "sub": "Books and borrowing",
+        "story": "A web app for managing books and borrowing.",
         "img": "castle.jpg",
     },
     {
         "title": "Clinic Consultations Logging",
         "cat": "Web App",
         "sub": "Consultation records",
+        "story": "A web app for logging clinic consultation records.",
         "img": "boat.jpg",
     },
     {
         "title": "UC ICT Congress Registration",
         "cat": "Web App",
         "sub": "Event registration",
+        "story": "A web app for event registration at the UC ICT Congress.",
         "img": "fox.jpg",
     },
     {
         "title": "Events Registration System",
         "cat": "Web App",
         "sub": "Attendee management",
+        "story": "A web app for managing attendees and event registration.",
         "img": "mailbox.jpg",
     },
 ]

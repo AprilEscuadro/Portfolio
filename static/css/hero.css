@@ -1,0 +1,472 @@
+/* Hero style: handwritten greeting + highlighter swash, bold headline, calm paragraph, pill button.
+   Uses the existing theme variables only, so the pink / brown (and dark Christmas) colors stay yours.
+   Loaded AFTER style.css so it overrides the old hero text rules. */
+
+.hero-text p.hello,
+.screen .hero-text p.hello {
+    font-family: "Caveat", cursive;
+    font-weight: 600;
+    /* ADJUST GREETING SIZE HERE: clamp(smallest, scales-with-screen, biggest) */
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: none;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+/* highlighter swash behind the role */
+.hero-text .mark {
+    position: relative;
+    display: inline-block;
+    padding: 0 12px;
+    color: var(--ink);
+    white-space: nowrap;
+    /* keeps the pink highlight on one line */
+    z-index: 0;
+}
+
+.hero-text .mark::before {
+    content: "";
+    position: absolute;
+    inset: 12% -4px 4% -4px;
+    background: var(--p2);
+    border-radius: 6px 14px 8px 16px / 12px 8px 14px 6px;
+    transform: rotate(-1.2deg);
+    z-index: -1;
+}
+
+.hero-text .spark {
+    font-family: "DM Sans", sans-serif;
+    font-size: .7em;
+    color: var(--accent);
+}
+
+/* bold headline */
+.hero-text h1,
+.screen .hero-text h1 {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 18px;
+}
+
+.hero-text h1 {
+    font-size: clamp(28px, 3.2vw, 44px);
+}
+
+.screen .hero-text h1 {
+    font-size: clamp(24px, 2.6vw, 38px);
+}
+
+/* paragraph */
+.hero-text .lead {
+    max-width: 520px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--soft);
+    margin-bottom: 28px;
+}
+
+.screen .hero-text .lead {
+    max-width: 540px;
+    font-size: 1.08rem;
+}
+
+/* pill button */
+.hero-text .btn {
+    border-radius: 999px;
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .01em;
+}
+
+@media (max-width: 600px) {
+
+    .hero-text p.hello,
+    .screen .hero-text p.hello {
+        font-size: 34px;
+    }
+
+    .hero-text h1,
+    .screen .hero-text h1 {
+        font-size: clamp(24px, 7vw, 30px);
+    }
+
+    .hero-text .lead {
+        font-size: 1rem;
+        margin-bottom: 22px;
+    }
+
+    .hero-text .btn {
+        padding: 14px 26px;
+    }
+}
+
+/* ---------- LIGHT MODE ONLY: brown buttons/links become maroon pink ----------
+   The dark Christmas theme is untouched (it sets its own --accent). */
+html:not([data-theme="dark"]) {
+    --accent: #7a1f3d;
+    /* buttons (deep maroon) */
+    --accent-dark: #5a1530;
+    /* hover fill (darker maroon) */
+    --accent-text: #6e1a37;
+    /* links and small text */
+}
+
+html:not([data-theme="dark"]) .contact input:focus,
+html:not([data-theme="dark"]) .contact textarea:focus {
+    box-shadow: 0 0 0 3px #7a1f3d33;
+}
+
+/* ---------- Cat eyes follow the cursor (moved by static/js/eyes.js) ---------- */
+.cat .eyes circle {
+    transition: transform .12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat .eyes circle {
+        transition: none;
+    }
+}
+
+/* ---------- Mouse label fix ----------
+   Hovering the mousepad used to raise it above the mouse's hover area, so the
+   "My mouse" label never showed. Now the mouse area always sits on top. */
+.padwrap .hit:first-of-type:hover,
+.padwrap .hit:first-of-type:focus {
+    z-index: 1;
+    /* mousepad: do not cover the mouse when hovered */
+}
+
+.padwrap .hit:last-of-type {
+    z-index: 5;
+    /* mouse: always above the mousepad area */
+}
+
+.padwrap .hit:last-of-type:hover,
+.padwrap .hit:last-of-type:focus {
+    z-index: 31;
+}
+
+/* ---------- "Let's make something together" = a wide desktop monitor with a stand ----------
+   Only CSS: the bezel is a box-shadow ring, the neck is ::before, the base is ::after. */
+:root {
+    --bezel: #f6b8cb;
+    --bezel-edge: #ec9fb8;
+    --stand-a: #ee9bb5;
+    --stand-b: #fbd0dd;
+}
+
+html[data-theme="dark"] {
+    --bezel: #5b2a3c;
+    --bezel-edge: #7a3a50;
+    --stand-a: #4a2233;
+    --stand-b: #6d3a50;
+}
+
+.cta,
+html[data-theme="dark"] .cta {
+    position: relative;
+    border: 0;
+    border-radius: 12px;
+    padding: 52px 24px 56px;
+    /* inner height of the screen: make smaller or bigger here */
+    width: min(720px, 100% - 40px);
+    /* monitor width: change 720px to make it narrower or wider */
+    margin: 56px auto 112px;
+    box-shadow:
+        0 0 0 16px var(--bezel),
+        0 0 0 18px var(--bezel-edge),
+        0 26px 40px -14px rgba(122, 63, 82, .3);
+}
+
+/* neck (the "tiil" in the middle) */
+.cta::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 18px);
+    width: 84px;
+    height: 44px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--stand-a), var(--stand-b) 50%, var(--stand-a));
+    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+/* base */
+.cta::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 18px + 40px);
+    width: 220px;
+    height: 14px;
+    transform: translateX(-50%);
+    border-radius: 14px 14px 10px 10px;
+    background: linear-gradient(180deg, var(--stand-b), var(--stand-a));
+    box-shadow: 0 10px 16px -6px rgba(122, 63, 82, .3);
+}
+
+@media (max-width: 600px) {
+
+    .cta,
+    html[data-theme="dark"] .cta {
+        padding: 36px 16px 40px;
+        width: calc(100% - 28px);
+        margin: 44px auto 96px;
+        box-shadow:
+            0 0 0 10px var(--bezel),
+            0 0 0 12px var(--bezel-edge),
+            0 20px 30px -12px rgba(122, 63, 82, .3);
+    }
+
+    .cta::before {
+        width: 64px;
+        height: 34px;
+        top: calc(100% + 12px);
+    }
+
+    .cta::after {
+        width: 160px;
+        height: 12px;
+        top: calc(100% + 12px + 30px);
+    }
+}
+
+/* ---------- MUSEUM WALL: framed projects + labels ----------
+   Frames cycle gold / pink / maroon. Each hangs from a nail on two wires,
+   with a small museum label (name, date, medium, little history) under it. */
+.wall {
+    --drop: 46px;
+    /* how far the wires hang; odd frames hang lower below */
+    position: relative;
+    overflow: hidden;
+    gap: 30px 28px;
+    padding: 30px 30px 66px;
+    border-radius: 10px;
+    background: repeating-linear-gradient(90deg, var(--p3) 0 44px, rgba(255, 255, 255, .28) 44px 88px);
+    box-shadow: inset 0 14px 22px -12px rgba(90, 21, 48, .28);
+}
+
+/* crown molding on top, baseboard at the bottom */
+.wall::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12px;
+    background: linear-gradient(180deg, #f8e6ab, #c9953c 60%, #a8741f);
+}
+
+.wall::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26px;
+    background: var(--accent);
+    box-shadow: inset 0 4px 0 #c9953c, 0 -6px 14px rgba(90, 21, 48, .2);
+}
+
+.wall .card {
+    position: relative;
+    padding-top: var(--drop);
+}
+
+.wall .card:nth-child(even) {
+    padding-top: calc(var(--drop) + 30px);
+    /* gallery-style: staggered heights */
+}
+
+/* nail + two hanging wires */
+.wall .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--drop) + 4px);
+    background: #7a5016;
+    clip-path: polygon(50% 4px, 80% 100%, 79.4% 100%, 50% 5.5px, 20.6% 100%, 20% 100%);
+    pointer-events: none;
+}
+
+.wall .card:nth-child(even)::before {
+    height: calc(var(--drop) + 34px);
+}
+
+.wall .card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff3c4, #c9953c 55%, #7a5016);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, .3);
+}
+
+/* the frame (colors come from the variables below) */
+.thumb {
+    --frame: linear-gradient(135deg, #f8e6ab 0%, #c9953c 22%, #f3da8e 45%, #a8741f 68%, #e9c768 88%, #b8862b 100%);
+    --edge: #7a5016;
+    position: relative;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #fbf3e2 !important;
+    /* cream mat (overrides the per-card color) */
+    border: 14px solid transparent;
+    border-image: var(--frame) 1;
+    border-radius: 0;
+    outline: 1.5px solid var(--edge);
+    box-shadow: 0 16px 26px -8px rgba(70, 35, 45, .42), 0 2px 4px rgba(70, 35, 45, .25);
+}
+
+/* pink frame */
+.wall .card:nth-child(3n+2) .thumb {
+    --frame: linear-gradient(135deg, #fde3ec 0%, #e58aa8 24%, #f9c4d4 47%, #c75b80 70%, #f6b5c9 90%, #d67795 100%);
+    --edge: #8c2f4f;
+}
+
+/* maroon frame */
+.wall .card:nth-child(3n+3) .thumb {
+    --frame: linear-gradient(135deg, #a8365c 0%, #7a1f3d 24%, #9b2c52 48%, #5a1530 72%, #862048 100%);
+    --edge: #3b0d1d;
+}
+
+.thumb img {
+    outline: 2px solid rgba(122, 80, 22, .55);
+    /* thin line between mat and picture */
+    outline-offset: 0;
+}
+
+/* inner gold lip */
+.thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow:
+        inset 0 0 0 2px #e9c768,
+        inset 0 0 0 3.5px rgba(122, 80, 22, .6),
+        inset 0 0 12px rgba(0, 0, 0, .2);
+}
+
+/* gold studs in the four corners */
+.thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 6px 6px, #fff3c4 0 1.5px, #b8862b 2px 3.5px, transparent 4px),
+        radial-gradient(circle at calc(100% - 6px) 6px, #fff3c4 0 1.5px, #b8862b 2px 3.5px, transparent 4px),
+        radial-gradient(circle at 6px calc(100% - 6px), #fff3c4 0 1.5px, #b8862b 2px 3.5px, transparent 4px),
+        radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #fff3c4 0 1.5px, #b8862b 2px 3.5px, transparent 4px);
+}
+
+/* museum label under the frame */
+.card .plaque {
+    width: 88%;
+    margin: 20px auto 0;
+    padding: 10px 12px 11px;
+    text-align: left;
+    background: #fbf3e2;
+    border: 1px solid #c9953c;
+    box-shadow: inset 0 0 0 3px #fbf3e2, inset 0 0 0 4px rgba(201, 149, 60, .55), 0 8px 14px -8px rgba(70, 35, 45, .4);
+    color: #3a2a2e;
+}
+
+.card .plaque h3 {
+    margin: 0 0 3px;
+    font: 700 13px/1.25 Georgia, "Times New Roman", serif;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #5a1530;
+}
+
+.card .plaque p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #4a3a3e;
+}
+
+.card .plaque .meta {
+    font: italic 12px/1.4 Georgia, "Times New Roman", serif;
+    color: #7a5a3a;
+}
+
+.card .plaque .medium {
+    font-size: 11px;
+    color: #8a6a4a;
+}
+
+.card .plaque .medium::before {
+    content: "Medium: ";
+    font-weight: 700;
+}
+
+.card .plaque .story {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(201, 149, 60, .5);
+    font: 12px/1.55 Georgia, "Times New Roman", serif;
+}
+
+.card .plaque .soon {
+    margin-top: 6px;
+    font: italic 11px/1.4 Georgia, "Times New Roman", serif;
+    color: #7a1f3d;
+}
+
+a.card:hover .plaque h3 {
+    color: #7a1f3d;
+}
+
+@media (max-width: 600px) {
+    .wall {
+        --drop: 34px;
+        gap: 22px 12px;
+        padding: 26px 14px 60px;
+    }
+
+    .wall .card:nth-child(even) {
+        padding-top: calc(var(--drop) + 20px);
+    }
+
+    .wall .card:nth-child(even)::before {
+        height: calc(var(--drop) + 24px);
+    }
+
+    .thumb {
+        padding: 6px;
+        border-width: 9px;
+    }
+
+    .card .plaque {
+        width: 100%;
+        padding: 8px 8px 9px;
+    }
+
+    .card .plaque h3 {
+        font-size: 11px;
+    }
+
+    .card .plaque p,
+    .card .plaque .story {
+        font-size: 11px;
+    }
+}
