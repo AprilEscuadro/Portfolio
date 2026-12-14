@@ -7,7 +7,6 @@
   <h1>{{ p.title }}</h1>
   <p class="lead">{{ p.summary }}</p>
   <p class="meta">{{ p.role }}. Tools: {{ p.tools }}.</p>
-  {% if p.draft %}<p class="draft">Draft: please check this story before publishing.</p>{% endif %}
   <div class="case-browser">
     {{ browser(p, true) }}
   </div>

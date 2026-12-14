@@ -2,25 +2,70 @@
 {% block title %}About | April Escuadro{% endblock %}
 {% block content %}
 <section class="about">
+  <!-- photo cut-out inside a cloud, with words circling around it -->
+  <figure class="about-fig">
+    <svg viewBox="0 0 600 600" role="img" aria-label="April holding a black cat">
+      <defs>
+        <g id="cloud">
+          <circle cx="300" cy="320" r="170"/>
+          <circle cx="300" cy="170" r="92"/>
+          <circle cx="195" cy="215" r="88"/>
+          <circle cx="405" cy="215" r="88"/>
+          <circle cx="150" cy="330" r="82"/>
+          <circle cx="450" cy="330" r="82"/>
+          <circle cx="205" cy="430" r="84"/>
+          <circle cx="395" cy="430" r="84"/>
+          <circle cx="300" cy="450" r="80"/>
+        </g>
+        <clipPath id="cloud-clip">
+          <circle cx="300" cy="320" r="170"/><circle cx="300" cy="170" r="92"/>
+          <circle cx="195" cy="215" r="88"/><circle cx="405" cy="215" r="88"/>
+          <circle cx="150" cy="330" r="82"/><circle cx="450" cy="330" r="82"/>
+          <circle cx="205" cy="430" r="84"/><circle cx="395" cy="430" r="84"/>
+          <circle cx="300" cy="450" r="80"/>
+        </clipPath>
+        <path id="ring" d="M300 24 a276 276 0 1 1 -0.1 0"/>
+      </defs>
+
+      <use href="#cloud" class="cloud"/>
+      <image href="{{ url_for('static', filename='images/about-cutout.png') }}"
+             x="124" y="100" width="352" height="561" clip-path="url(#cloud-clip)"/>
+
+      <g class="ring">
+        <text><textPath href="#ring" textLength="1730">Design &#10022; Test &#10022; Create &#10022; Explore &#10022; Code &#10022; Learn &#10022; Sip &#10022; Repeat &#10022; Design &#10022; Test &#10022; Create &#10022; Explore &#10022; Code &#10022; Learn &#10022; Sip &#10022; Repeat &#10022;</textPath></text>
+      </g>
+
+      <!-- little heart and sparkle -->
+      <path class="doodle" transform="translate(-50 -48)" d="M92 112 C70 96 62 82 72 72 C80 64 90 68 92 78 C94 68 104 64 112 72 C122 82 114 96 92 112Z"/>
+      <path class="doodle" transform="translate(58 56)" d="M505 470 q4 20 22 24 q-18 4 -22 24 q-4 -20 -22 -24 q18 -4 22 -24Z"/>
+    </svg>
+  </figure>
+
   <div class="copy">
-    <h1>April Dianne D. Escuadro</h1>
+    <p class="eyebrow">About</p>
+    <h1>A little<br>about me.</h1>
+    <p>I&rsquo;m a 4th-year BSIT student at the University of Cebu. I&rsquo;m a full-stack web developer who also enjoys designing, and I love learning new technologies.</p>
+<p>My process starts with wireframes and Figma prototypes. Then I test the design and fix whatever feels confusing, keeping all types of users in mind so the final interface is easy to use.</p>
+<p>I also like to QA my own projects. I enjoy unit testing, integration testing and other kinds of testing, to make sure everything works as it should.</p>
     <p class="status"><span class="dot" aria-hidden="true"></span>Open for OJT in UI/UX or QA</p>
     <p class="where">Cebu City, Philippines</p>
-    <p>I&rsquo;m a 4th-year BSIT student at the University of Cebu. I enjoy both frontend development and UI/UX design, and I love learning new technologies.</p>
-    <p>My process starts with wireframes and Figma prototypes. Then I test the design and fix whatever feels confusing, so the final interface is easy to use.</p>
-    <p>I also like testing features, not just the design. I enjoy unit testing, integration testing and other kinds of testing, to make sure everything works as it should.</p>
-    <p>For my capstone, ALISTO, I design the interface and build the website for an offline, voice-activated emergency response system for elderly residents in Cebu City.</p>
-    <dl class="skills">
-      {% for label, items in skills %}
-      <div><dt>{{ label }}</dt><dd>{{ items }}</dd></div>
-      {% endfor %}
-    </dl>
     <div class="actions">
       <a class="btn" href="{{ url_for('contact') }}">Get in touch</a>
-      {% if cv %}<a class="btn ghost" href="{{ url_for('static', filename=cv) }}" download>Download CV</a>{% endif %}
+      {% if cv %}<a class="btn ghost" href="{{ url_for('static', filename=cv) }}" download>Download resume</a>{% endif %}
     </div>
   </div>
-  <img class="about-img" src="{{ url_for('static', filename='images/profile.png') }}" alt="April holding a black cat">
+</section>
+
+<section class="skill-card">
+  <h2>Skills &amp; tools</h2>
+  {% for label, items in skills %}
+  <div class="skill-group">
+    <h3>{{ label }}</h3>
+    <ul>
+      {% for item in items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
 </section>
 
 <section class="honours">

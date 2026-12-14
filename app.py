@@ -60,7 +60,7 @@ PROJECTS = [
         "year": "2026",  # CHECK
         "story": "Lab sit-in tracking and reservations for students and admins, with a Software Availability per Lab view so students know before they book.",
         "url": "https://github.com/AprilEscuadro/SitinMonitoringSystem",
-        "demo": "",  # paste the Vercel link here; the Live demo button shows when filled
+        "demo": "https://sitin-monitoring-system.onrender.com",
         "draft": True,
         "problem": [
             "Computer lab sit-ins and reservations need to be tracked for both "
@@ -121,15 +121,22 @@ for _p in PROJECTS:
     ):
         _p.pop("shot")
 
-# Grouped skills for the About page: (label, items)
+# "Skills & tools" card on the About page: (group name, [chips]). Based on resume.pdf.
 SKILLS = [
-    ("Design", "Figma, UI/UX design"),
-    ("Frontend", "HTML/CSS/JS, React"),
-    ("Backend", "Python and Flask, PHP and MySQL, Node.js and Express, SQLite"),
+    ("Design", ["UI/UX Design", "Wireframing", "Prototyping", "User Flows", "Storyboarding",
+                "Design Systems", "Brand Guidelines", "Responsive Design"]),
+    ("Quality assurance", ["Manual Testing", "Bug Reporting", "Usability Testing", "Debugging",
+                           "Attention to Detail"]),
+    ("Languages", ["Python", "JavaScript", "Java",
+     "PHP", "C++", "SQL", "HTML5", "CSS3"]),
+    ("Frameworks", ["Flask", "Jinja2", "Bootstrap", "Tailwind CSS (basics)"]),
+    ("Databases", ["MySQL", "SQLite"]),
+    ("Tools", ["Figma", "Git", "GitHub", "VS Code",
+     "XAMPP", "Arduino/ESP32 (basics)"]),
 ]
 
-# Put your CV at static/cv/April-Escuadro-CV.pdf. The button only shows when the file exists.
-CV_FILE = "cv/April-Escuadro-CV.pdf"
+# Put your resume at static/pdf/resume.pdf. The button only shows when the file exists.
+CV_FILE = "pdf/resume.pdf"
 
 # Edit this list for the "Highlights" section on the About page.
 # Check every line before publishing: title, where, and when.
