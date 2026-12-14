@@ -8,6 +8,11 @@ app = Flask(__name__)
 # Projects without a "slug" show as a card only (no story page yet).
 # Museum label (under each frame): "year" = date, "tools" = medium, "story" = a little history.
 # Leave "year" out and the date line is hidden. CHECK every year before publishing.
+#
+# Pictures (files live in static/images/):
+#   "shot" = LANDSCAPE screenshot (16:10) of the website's first screen. It is shown inside a
+#            browser window in the frame. The URL in the window = "demo", else "url" (GitHub).
+#   "img"  = the illustration. Used only when there is no "shot" (or the file is missing).
 PROJECTS = [
     {
         "slug": "alisto",
@@ -18,6 +23,7 @@ PROJECTS = [
         "role": "UI/UX Designer & Front-End Developer",
         "tools": "Figma, Flask, HTML/CSS",
         "img": "cottage.jpg",
+        "shot": "alisto-portrait.png",  # first screen of https://alisto-five.vercel.app/
         "color": "#ffd3e4",
         "year": "2026",  # CHECK
         "story": "An offline, voice-activated emergency response device for older adults, designed around four user roles. My capstone, made for Barangay Sudlon II, Cebu City.",
@@ -49,6 +55,7 @@ PROJECTS = [
         "role": "UI/UX Designer & Developer",
         "tools": "Flask, SQLite, Jinja2, JavaScript",
         "img": "green-door.jpeg",
+        "shot": "sitin-monitoring.png",  # first screen of the sit-in system
         "color": "#ffe08a",
         "year": "2026",  # CHECK
         "story": "Lab sit-in tracking and reservations for students and admins, with a Software Availability per Lab view so students know before they book.",
@@ -107,6 +114,13 @@ PROJECTS = [
     },
 ]
 
+# If a screenshot file is not in static/images/ yet, skip it and keep the illustration
+for _p in PROJECTS:
+    if _p.get("shot") and not os.path.exists(
+        os.path.join(app.static_folder, "images", _p["shot"])
+    ):
+        _p.pop("shot")
+
 # Grouped skills for the About page: (label, items)
 SKILLS = [
     ("Design", "Figma, UI/UX design"),
@@ -126,8 +140,8 @@ HIGHLIGHTS = [
         "where": "Barangay Sudlon II, Cebu City", "when": "Capstone"},
     {"title": "CCS Sit-in Monitoring System",
         "where": "Flask and SQLite", "when": "Project"},
-    {"title": "PhilNITS FE exam",
-        "where": "Fundamental IT Engineer, ITPEC", "when": "2026"},
+    {"title": "TOPCIT exam",
+        "where": "Test Of Practical Competency in IT", "when": "Level 2"},
 ]
 
 EMAIL = "aprilescuadro2004@gmail.com"

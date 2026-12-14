@@ -1,0 +1,115 @@
+/* =========================================================
+   interactions.css
+   Draggable drink (shakes) + draggable mouse that moves a
+   virtual cursor inside the laptop screen.
+   Loaded AFTER hero.css (see base.html).
+   ========================================================= */
+
+/* ---------- Drink (the whole .scene.stuff block) ---------- */
+#drink {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transform-origin: 50% 85%;
+    /* pivots from the bottom, like a real cup */
+    will-change: transform;
+    cursor: grab;
+}
+
+#drink .hit {
+    cursor: grab;
+    /* was "help"; now it is a grab handle */
+}
+
+#drink.is-dragging,
+#drink.is-dragging .hit {
+    cursor: grabbing;
+}
+
+/* --shake goes 0 -> 1 while shaking (JS sets it). Handy for extra effects. */
+#drink.is-shaking svg {
+    filter: drop-shadow(0 8px 10px rgba(168, 56, 98, .25));
+}
+
+/* ---------- Mouse (own piece on top of the mousepad) ---------- */
+#mousepad {
+    position: absolute;
+    /* invisible: only marks where the mouse may move */
+    pointer-events: none;
+}
+
+.mouse-drag {
+    position: absolute;
+    left: 32.5%;
+    /* same spot the mouse had inside the pad drawing */
+    top: 38.3%;
+    width: 35.8%;
+    z-index: 40;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    will-change: transform;
+}
+
+.mouse-drag .hit {
+    cursor: grab;
+}
+
+.mouse-drag.is-dragging,
+.mouse-drag.is-dragging .hit {
+    cursor: grabbing;
+}
+
+/* hide the little labels while dragging so they don't follow you around */
+#drink.is-dragging .tip,
+.mouse-drag.is-dragging .tip {
+    opacity: 0 !important;
+}
+
+/* ---------- Virtual cursor (lives inside .screen) ---------- */
+.virtual-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 16px;
+    height: 22px;
+    pointer-events: none;
+    /* so elementFromPoint ignores it */
+    z-index: 50;
+    will-change: transform;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+    transition: scale .08s ease;
+}
+
+.virtual-cursor.is-down {
+    scale: .85;
+}
+
+.virtual-cursor path {
+    fill: var(--accent, #7a1f3d);
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+/* ---------- Same look as :hover, when the virtual cursor is over it ---------- */
+.btn.vc-hover,
+.pet.vc-hover {
+    background: var(--accent-dark);
+}
+
+.cat-btn.vc-hover {
+    transform: scale(1.03);
+}
+
+a.vc-hover:not(.btn),
+.nav a.vc-hover {
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .virtual-cursor {
+        transition: none;
+    }
+}

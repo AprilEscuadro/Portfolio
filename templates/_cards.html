@@ -1,9 +1,10 @@
-<!-- Museum wall: each project is a framed picture with a small label under it -->
+{% from "_browser.html" import browser %}
+<!-- Museum wall: each project is a framed browser window with a small label under it -->
 <div class="grid wall">
   {% for p in projects %}
   <{{ 'a' if p.slug else 'div' }} class="card"{% if p.slug %} href="{{ url_for('project', slug=p.slug) }}"{% endif %}>
-    <div class="thumb" style="background: {{ p.color or '#f1e3df' }}">
-      <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="{{ p.title }}" loading="lazy">
+    <div class="thumb">
+      {{ browser(p) }}
     </div>
     <div class="plaque">
       <h3>{{ p.title }}</h3>

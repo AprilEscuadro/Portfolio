@@ -2,7 +2,7 @@
 {% block content %}
 <div class="desk">
   <!-- pink drink, left side -->
-  <div class="scene stuff">
+  <div class="scene stuff" id="drink">
     <svg viewBox="0 0 200 300" aria-hidden="true">
       <defs>
         <filter id="wc2" x="-5%" y="-5%" width="110%" height="110%">
@@ -185,32 +185,38 @@
         <path d="M54 88 H186 Q202 88 205 104 L216 198 Q218 220 200 220 H40 Q22 220 24 198 L35 104 Q38 88 54 88Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="7 5" opacity=".85"/>
         <path d="M34 86 Q90 80 150 83" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".4"/>
 
-        <!-- mouse (bigger, with shading) -->
-        <g transform="translate(78 92)">
-          <ellipse cx="46" cy="124" rx="40" ry="8" fill="#7a3f52" opacity=".35"/>
-          <!-- body -->
-          <path d="M42 0 Q8 0 4 40 Q0 90 16 112 Q28 124 42 124 Q56 124 68 112 Q84 90 80 40 Q76 0 42 0Z" fill="url(#mouseG)"/>
-          <path d="M42 0 Q76 0 80 40 Q84 90 68 112 Q56 124 42 124Z" fill="#b99a82" opacity=".22"/>
-          <!-- buttons -->
-          <path d="M42 3 V54 M6 54 Q42 66 78 54" fill="none" stroke="#c4a78f" stroke-width="2" stroke-linecap="round"/>
-          <path d="M10 40 Q14 14 38 8 V50 Q22 52 10 40Z" fill="#fff" opacity=".35"/>
-          <!-- scroll wheel -->
-          <rect x="35" y="14" width="14" height="28" rx="7" fill="#e8779b"/>
-          <path d="M37 21 H47 M37 27 H47 M37 33 H47" stroke="#fff" stroke-width="1.5" opacity=".6"/>
-          <!-- side buttons -->
-          <rect x="1" y="66" width="8" height="18" rx="4" fill="#e8779b" opacity=".85"/>
-          <rect x="1" y="88" width="8" height="14" rx="4" fill="#f2a1ba" opacity=".85"/>
-          <!-- palm logo + pink accent -->
-          <circle cx="42" cy="86" r="7" fill="none" stroke="#e8779b" stroke-width="2" opacity=".8"/>
-          <path d="M24 112 Q42 122 60 112" fill="none" stroke="#e8779b" stroke-width="3" stroke-linecap="round"/>
-          <!-- shine -->
-          <path d="M16 30 Q22 12 34 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-          <path d="M11 72 Q9 92 17 106" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
-        </g>
       </g>
     </svg>
     <span class="hit r" tabindex="0" style="left:0;top:30%;width:100%;height:68%"><span class="tip"><b>Mousepad</b>Smooth glide for my cursor while I design.</span></span>
-    <span class="hit r" tabindex="0" style="left:32%;top:38%;width:36%;height:54%"><span class="tip"><b>My mouse</b>For pixel-perfect work in Figma.</span></span>
+    <!-- invisible zone = the mousepad area where the mouse is allowed to move (used by interactions.js) -->
+    <div id="mousepad" aria-hidden="true" style="left:8%;top:26%;width:84%;height:70%"></div>
+    <!-- the mouse is now its own piece, so it can be dragged on the pad -->
+    <div class="mouse-drag" id="mouse">
+      <svg viewBox="0 0 86 134" aria-hidden="true">
+        <g filter="url(#wc3)">
+            <ellipse cx="46" cy="124" rx="40" ry="8" fill="#7a3f52" opacity=".35"/>
+            <!-- body -->
+            <path d="M42 0 Q8 0 4 40 Q0 90 16 112 Q28 124 42 124 Q56 124 68 112 Q84 90 80 40 Q76 0 42 0Z" fill="url(#mouseG)"/>
+            <path d="M42 0 Q76 0 80 40 Q84 90 68 112 Q56 124 42 124Z" fill="#b99a82" opacity=".22"/>
+            <!-- buttons -->
+            <path d="M42 3 V54 M6 54 Q42 66 78 54" fill="none" stroke="#c4a78f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 40 Q14 14 38 8 V50 Q22 52 10 40Z" fill="#fff" opacity=".35"/>
+            <!-- scroll wheel -->
+            <rect x="35" y="14" width="14" height="28" rx="7" fill="#e8779b"/>
+            <path d="M37 21 H47 M37 27 H47 M37 33 H47" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+            <!-- side buttons -->
+            <rect x="1" y="66" width="8" height="18" rx="4" fill="#e8779b" opacity=".85"/>
+            <rect x="1" y="88" width="8" height="14" rx="4" fill="#f2a1ba" opacity=".85"/>
+            <!-- palm logo + pink accent -->
+            <circle cx="42" cy="86" r="7" fill="none" stroke="#e8779b" stroke-width="2" opacity=".8"/>
+            <path d="M24 112 Q42 122 60 112" fill="none" stroke="#e8779b" stroke-width="3" stroke-linecap="round"/>
+            <!-- shine -->
+            <path d="M16 30 Q22 12 34 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+            <path d="M11 72 Q9 92 17 106" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+        </g>
+      </svg>
+      <span class="hit r" tabindex="0" style="left:0;top:0;width:100%;height:100%"><span class="tip"><b>My mouse</b>For pixel-perfect work in Figma.</span></span>
+    </div>
   </div>
 </div>
 

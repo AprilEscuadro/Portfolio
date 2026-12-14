@@ -1,0 +1,18 @@
+{# Browser window: 3 dots + URL pill + screenshot.
+   Use {{ browser(p) }} inside a frame, or {{ browser(p, true) }} for the big one on the project page #}
+{% macro browser(p, big=false) -%}
+{% set addr = (p.demo or p.url or '')|replace('https://', '')|replace('http://', '')|trim('/') %}
+<div class="browser{{ ' big' if big }}" style="--tint: {{ p.color or '#f1e3df' }}">
+  <div class="browser-bar" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="url">{{ addr or 'coming-soon.app' }}</span>
+  </div>
+  <div class="browser-body">
+    {% if p.shot %}
+    <img class="shot" src="{{ url_for('static', filename='images/' ~ p.shot) }}" alt="First screen of {{ p.title }}" loading="lazy">
+    {% else %}
+    <img class="art" src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="{{ p.title }}" loading="lazy">
+    {% endif %}
+  </div>
+</div>
+{%- endmacro %}

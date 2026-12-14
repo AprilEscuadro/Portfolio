@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ p.title }} | April Escuadro{% endblock %}
 {% block content %}
+{% from "_browser.html" import browser %}
 <section class="case-head">
   <a class="back" href="{{ url_for('portfolio') }}">Back to portfolio</a>
   <h1>{{ p.title }}</h1>
   <p class="lead">{{ p.summary }}</p>
   <p class="meta">{{ p.role }}. Tools: {{ p.tools }}.</p>
   {% if p.draft %}<p class="draft">Draft: please check this story before publishing.</p>{% endif %}
-  <div class="case-img" style="background: {{ p.color }}">
-    <img src="{{ url_for('static', filename='images/' ~ p.img) }}" alt="">
+  <div class="case-browser">
+    {{ browser(p, true) }}
   </div>
 </section>
 
