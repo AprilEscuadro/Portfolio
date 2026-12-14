@@ -1,0 +1,258 @@
+/* Contact page pop-ups: confirm, sending, sent, error. Uses the site's theme variables, so dark mode works too. */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(47, 35, 38, .45);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-card {
+    width: min(400px, 100%);
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 26px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+    transform: translateY(16px) scale(.96);
+    transition: transform .3s cubic-bezier(.2, .8, .3, 1.2);
+    outline: 0;
+}
+
+.modal-overlay.open .modal-card {
+    transform: none;
+}
+
+.modal-view[hidden] {
+    display: none;
+}
+
+.modal-card h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.modal-text {
+    color: var(--soft);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.modal-text strong {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.modal-art {
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.modal-actions .btn {
+    flex: 1 1 130px;
+    text-align: center;
+}
+
+/* Send button while busy */
+.btn[disabled] {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ---------- Loading: bobbing envelope + floating hearts ---------- */
+.mail-art {
+    position: relative;
+    width: 120px;
+    height: 90px;
+    margin: 0 auto 10px;
+}
+
+.mail-bob {
+    animation: mail-bob 1.2s ease-in-out infinite;
+}
+
+.mail-body {
+    fill: var(--field);
+    stroke: var(--accent);
+    stroke-width: 3;
+}
+
+.mail-flap {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.heart {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    color: var(--accent);
+    font-size: 16px;
+    opacity: 0;
+    animation: heart-up 1.8s ease-in infinite;
+}
+
+.heart.h1 {
+    margin-left: -30px;
+}
+
+.heart.h2 {
+    margin-left: 0;
+    animation-delay: .6s;
+    font-size: 20px;
+}
+
+.heart.h3 {
+    margin-left: 26px;
+    animation-delay: 1.2s;
+}
+
+.dots {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: dot-bounce 1s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.dots i:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes mail-bob {
+
+    0%,
+    100% {
+        transform: translateY(6px) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(3deg);
+    }
+}
+
+@keyframes heart-up {
+    0% {
+        transform: translateY(0) scale(.6);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-46px) scale(1.1);
+        opacity: 0;
+    }
+}
+
+@keyframes dot-bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+        opacity: .5;
+    }
+
+    40% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+/* ---------- Success tick ---------- */
+.tick {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+}
+
+.tick circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: draw .6s ease forwards;
+}
+
+.tick path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw .4s .5s ease forwards;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .modal-overlay,
+    .modal-card {
+        transition: none;
+    }
+
+    .mail-bob,
+    .heart,
+    .dots i {
+        animation: none;
+    }
+
+    .heart {
+        display: none;
+    }
+
+    .tick circle,
+    .tick path {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}
