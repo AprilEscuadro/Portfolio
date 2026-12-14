@@ -6,23 +6,42 @@
 .screen .hero-text p.hello {
     font-family: "Caveat", cursive;
     font-weight: 600;
-    /* ADJUST GREETING SIZE HERE: clamp(smallest, scales-with-screen, biggest) */
+    /* ADJUST GREETING SIZE HERE: clamp(smallest, % of the text column width, biggest)
+       The greeting always stays on ONE line: the font shrinks with the column instead of wrapping. */
     font-size: clamp(30px, 3.2vw, 46px);
+    /* fallback for old browsers */
+    font-size: clamp(18px, 6cqw, 32px);
+    /* smaller than the headline: the greeting is only the intro */
     line-height: 1.15;
     color: var(--ink);
     max-width: none;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    white-space: nowrap;
     align-items: center;
-    gap: 6px 12px;
+    gap: 6px 18px;
+    /* wide gap so the pink highlight never touches the last letter of "April" */
+}
+
+/* wider text column on the laptop screen, so the greeting can be bigger on ONE line */
+@media (min-width: 901px) {
+    .screen .hero {
+        grid-template-columns: 1.35fr 1fr;
+        gap: 24px;
+    }
+}
+
+/* lets the greeting measure the width of its own column (cqw above) */
+.hero-text {
+    container-type: inline-size;
 }
 
 /* highlighter swash behind the role */
 .hero-text .mark {
     position: relative;
     display: inline-block;
-    padding: 0 12px;
+    padding: 0 10px;
     color: var(--ink);
     white-space: nowrap;
     /* keeps the pink highlight on one line */
@@ -41,7 +60,8 @@
 
 .hero-text .spark {
     font-family: "DM Sans", sans-serif;
-    font-size: .7em;
+    font-size: .5em;
+    margin-left: -2px;
     color: var(--accent);
 }
 
@@ -58,10 +78,16 @@
 
 .hero-text h1 {
     font-size: clamp(28px, 3.2vw, 44px);
+    /* fallback */
+    font-size: clamp(26px, 8.4cqw, 46px);
+    /* the BIGGEST text: your main message */
 }
 
 .screen .hero-text h1 {
     font-size: clamp(24px, 2.6vw, 38px);
+    /* fallback */
+    font-size: clamp(26px, 8.4cqw, 46px);
+    /* the BIGGEST text: your main message */
 }
 
 /* paragraph */
@@ -91,7 +117,7 @@
 
     .hero-text p.hello,
     .screen .hero-text p.hello {
-        font-size: 34px;
+        font-size: clamp(18px, 6cqw, 28px);
     }
 
     .hero-text h1,
